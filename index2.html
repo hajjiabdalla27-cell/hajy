@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random User Profile</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background:#3108a1;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            min-height:100vh;
+        }
+
+        .card{
+            background:rgb(185, 183, 183);
+            padding:20px;
+            width:350px;
+            border-radius:10px;
+            box-shadow:0 0 10px rgba(0,0,0,0.2);
+            text-align:center;
+        }
+
+        img{
+            width:120px;
+            height:120px;
+            border-radius:50%;
+            object-fit:cover;
+        }
+
+        h2{
+            margin:10px 0;
+        }
+
+        p{
+            text-align:left;
+            margin:8px 0;
+        }
+
+        button{
+            margin-top:15px;
+            padding:10px 15px;
+            border:none;
+            background:#1eff00;
+            color:white;
+            border-radius:5px;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:#0056b3;
+        }
+
+        #error{
+            color:red;
+            margin-top:10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <img id="photo" s alt="Profile Photo">
+
+    <h2 id="name">Loading...</h2>
+
+    <p><strong>Email:</strong> <span id="email"></span></p>
+
+    <p><strong>Phone:</strong> <span id="phone"></span></p>
+
+    <p><strong>Address:</strong> <span id="address"></span></p>
+
+    <p><strong>Age:</strong> <span id="age"></span></p>
+
+    <p><strong>Username:</strong> <span id="username"></span></p>
+
+    <button id="loadBtn">Load Another Person</button>
+
+    <p id="error"></p>
+</div>
+
+<script>
+
+const photo = document.getElementById("photo");
+const nameEl = document.getElementById("name");
+const emailEl = document.getElementById("email");
+const phoneEl = document.getElementById("phone");
+const addressEl = document.getElementById("address");
+const ageEl = document.getElementById("age");
+const usernameEl = document.getElementById("username");
+const errorEl = document.getElementById("error");
+
+async function loadProfile() {
+    
+
+
+    errorEl.textContent = "";
+
+const response = await fetch("https://randomuser.me/api/?results=1")
+        const data = await response.json()
+        .then(data => {
+
+            const user = data.results[0];
+
+            // Full Name
+            nameEl.textContent =
+                `${user.name.title} ${user.name.first} ${user.name.last}`;
+
+            // Photo
+            photo.src = user.picture.large;
+
+            // Contact Info
+            emailEl.textContent = user.email;
+            phoneEl.textContent = user.phone;
+
+            // Full Address
+            addressEl.textContent =
+                `${user.location.street.number} ${user.location.street.name},
+                 ${user.location.city},
+                 ${user.location.country}`;
+
+            // Age
+            ageEl.textContent = user.dob.age;
+
+            // Username
+            usernameEl.textContent = user.login.username;
+
+        })
+        .catch(error => {
+            errorEl.textContent =
+                "Sorry! Failed to load profile. Please try again.";
+            console.error(error);
+        });
+}
+
+// Load on page load
+loadProfile();
+
+// Load another person
+document
+    .getElementById("loadBtn")
+    .addEventListener("click", loadProfile);
+
+</script>
+
+</body>
+</html>
